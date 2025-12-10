@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neumorphic Calculator</title>
+
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:#e0e5ec;
+        font-family:poppins, sans-serif;
+    }
+
+    .calc{
+        width:340px;
+        padding:25px;
+        border-radius:30px;
+        background:#e0e5ec;
+        box-shadow: 10px 10px 20px #b9bec7,
+                    -10px -10px 20px #ffffff;
+    }
+
+    .display{
+        height:80px;
+        background:#e0e5ec;
+        border-radius:20px;
+        margin-bottom:25px;
+        display:flex;
+        justify-content:flex-end;
+        align-items:center;
+        padding:15px;
+        font-size:32px;
+        font-weight:600;
+        box-shadow: inset 8px 8px 16px #b8bdc6,
+                    inset -8px -8px 16px #ffffff;
+    }
+
+    .keys{
+        display:grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap:18px;
+    }
+
+    button{
+        height:70px;
+        font-size:22px;
+        border:none;
+        border-radius:18px;
+        background:#e0e5ec;
+        font-weight:600;
+        cursor:pointer;
+        box-shadow: 6px 6px 12px #b9bec7,
+                    -6px -6px 12px #ffffff;
+        transition:0.1s;
+    }
+
+    button:active{
+        box-shadow: inset 6px 6px 12px #b9bec7,
+                    inset -6px -6px 12px #ffffff;
+    }
+
+    .operator{
+        color:#ff6b35;
+    }
+
+    .equal{
+        background:#ff6b35;
+        color:#fff;
+        box-shadow: 6px 6px 12px #c55a2a,
+                    -6px -6px 12px #ff8656;
+    }
+
+    .equal:active{
+        box-shadow: inset 6px 6px 12px #c55a2a,
+                    inset -6px -6px 12px #ff8656;
+    }
+
+    .zero{
+        grid-column:span 2;
+    }
+</style>
+</head>
+<body>
+
+<div class="calc">
+    <div class="display" id="display">0</div>
+
+    <div class="keys">
+        <button class="operator" onclick="clearDisplay()">C</button>
+        <button class="operator" onclick="erase()">⌫</button>
+        <button class="operator" onclick="press('%')">%</button>
+        <button class="operator" onclick="press('/')">÷</button>
+
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button class="operator" onclick="press('*')">×</button>
+
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button class="operator" onclick="press('-')">−</button>
+
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button class="operator" onclick="press('+')">+</button>
+
+        <button class="zero" onclick="press('0')">0</button>
+        <button onclick="press('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+let disp = document.getElementById("display");
+let expr = "";
+
+function press(x){
+    if(expr === "" && "+*/%".includes(x)) return;
+    expr += x;
+    disp.textContent = expr;
+}
+
+function clearDisplay(){
+    expr = "";
+    disp.textContent = "0";
+}
+
+function erase(){
+    expr = expr.slice(0,-1);
+    disp.textContent = expr || "0";
+}
+
+function calculate(){
+    try{
+        let result = eval(expr.replace('÷','/').replace('×','*'));
+        disp.textContent = result;
+        expr = String(result);
+    }catch{
+        disp.textContent = "Error";
+        expr = "";
+    }
+}
+</script>
+</body>
+</html>
